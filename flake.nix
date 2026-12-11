@@ -21,7 +21,8 @@
     nix-index-database.url = "github:nix-community/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
     # CLI plus its Claude Code skill; see hm_modules/rust-anything.nix.
-    rust-anything.url = "github:erkamyaman/rust-anything";
+    # Pinned: later revs fail to build (flake fileset omits docs/ and CONTRIBUTING.md, which src/explain.rs include_str!s).
+    rust-anything.url = "github:erkamyaman/rust-anything/9dde0cbec5d146f7d902fc3a61b66f96f15b92a1";
     rust-anything.inputs.nixpkgs.follows = "nixpkgs";
   };
 
