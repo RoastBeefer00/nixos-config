@@ -12,11 +12,17 @@
     waybar-weather.url = "github:RoastBeefer00/waybar-weather-rust";
     rmatrix.url = "github:RoastBeefer00/rmatrix";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    # j713 builds on Aurora's nixpkgs, so its Home Manager release has to match that one, not ours.
+    home-manager-j713.url = "github:nix-community/home-manager/release-26.11";
+    home-manager-j713.inputs.nixpkgs.follows = "aurora/nixpkgs";
     tree-sitter-rstml.url = "github:rayliwell/tree-sitter-rstml/flake";
     # The channel only moves once the signed binary cache has its packages, so updates build far less on the Air.
     aurora.url = "github:aurora-silicon/nixos-aurora/main";
     nix-index-database.url = "github:nix-community/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
+    # CLI plus its Claude Code skill; see hm_modules/rust-anything.nix.
+    rust-anything.url = "github:erkamyaman/rust-anything";
+    rust-anything.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -24,6 +30,7 @@
       nixpkgs,
       nix-darwin,
       home-manager,
+      home-manager-j713,
       niri,
       tree-sitter-rstml,
       waybar-weather,
@@ -65,6 +72,7 @@
                 inherit niri;
                 isNixOS = true;
                 isDarwin = false;
+                inherit (inputs) rust-anything;
               };
             }
           ];
@@ -85,7 +93,7 @@
             { nixpkgs.overlays = [ aurora.inputs.apple-silicon.overlays.default aurora.overlays.default ]; }
             ./j713/configuration.nix
             ./j713/ssh-key.nix
-            home-manager.nixosModules.home-manager
+            home-manager-j713.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
@@ -96,6 +104,7 @@
                 inherit tree-sitter-rstml;
                 isNixOS = true;
                 isDarwin = false;
+                inherit (inputs) rust-anything;
               };
             }
           ];
@@ -123,6 +132,7 @@
                 inherit tree-sitter-rstml;
                 isNixOS = false;
                 isDarwin = true;
+                inherit (inputs) rust-anything;
               };
             }
           ];

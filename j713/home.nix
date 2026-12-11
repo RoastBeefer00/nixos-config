@@ -11,7 +11,7 @@
   # This machine's rebuild.
   programs.fish.shellAbbrs.rebuild = lib.mkForce "nh os switch $HOME/projects/nixos-config -H j713";
 
-  home.packages = with pkgs; [ btop eza htop lazygit nh ];
+  home.packages = with pkgs; [ bolt-launcher btop eza htop lazygit nh ];
 
   home.username = (import ../vars.nix).username;
   home.homeDirectory = (import ../vars.nix).linuxHome;

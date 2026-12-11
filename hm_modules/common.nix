@@ -28,6 +28,7 @@ in
     ./fish.nix
     ./ghostty.nix
     ./herdr.nix
+    ./rust-anything.nix
     ./tmux.nix
     # Add other cross-platform modules here
   ];
