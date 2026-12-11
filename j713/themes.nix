@@ -26,7 +26,7 @@ let
   };
 
   # Wallpapers are pinned to a commit and cropped to the panel at build time; none are stored in this repo.
-  themes = {
+  themes = rec {
     catppuccin-mocha = {
       name = "Catppuccin Mocha";
       ghostty = "Catppuccin Mocha";
@@ -72,8 +72,22 @@ let
         blue = "9ccfd8"; mauve = "c4a7e7"; lavender = "ebbcba";
       };
     };
+    rose-pine-moon = {
+      name = "Rosé Pine Moon";
+      ghostty = "Rose Pine Moon";
+      nvim = "rose-pine-moon";
+      herdr = "rose-pine";
+      dim = 10;
+      wallpaper = themes.rose-pine.wallpaper;
+      palette = {
+        base = "232136"; mantle = "1d1b2e"; surface0 = "393552"; surface1 = "44415a"; surface2 = "56526e";
+        overlay0 = "6e6a86"; subtext0 = "908caa"; text = "e0def4";
+        red = "eb6f92"; yellow = "f6c177"; pink = "ea9a97"; sapphire = "9ccfd8"; teal = "9ccfd8";
+        blue = "9ccfd8"; mauve = "c4a7e7"; lavender = "ea9a97";
+      };
+    };
   };
-  order = [ "catppuccin-mocha" "tokyo-night" "rose-pine" ];
+  order = [ "catppuccin-mocha" "tokyo-night" "rose-pine" "rose-pine-moon" ];
   default = "catppuccin-mocha";
 
   rgb = hex: lib.concatMapStringsSep ", " (i: toString (lib.fromHexString (builtins.substring i 2 hex))) [ 0 2 4 ];

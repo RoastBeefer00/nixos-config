@@ -18,6 +18,7 @@ in
   aurora.fexMesa.enable = false;   # x86 guest Mesa needs an x86 builder; only for running x86 apps through FEX
   aurora.flatpak.enable = false;   # the Flatpak GL extension fails to build here; Flatpak is not used on this machine
   aurora.openssh.startAtBoot = true;
+  hardware.bluetooth.powerOnBoot = false;   # off until switched on from the control center
   aurora.stage2.requiredBoards = [ "j713" ];
   system.stateVersion = lib.mkForce "26.05";
   networking.hostName = "j713";
