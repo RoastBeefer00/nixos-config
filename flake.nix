@@ -12,8 +12,8 @@
     waybar-weather.url = "github:RoastBeefer00/waybar-weather-rust";
     rmatrix.url = "github:RoastBeefer00/rmatrix";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    # j713 builds on Aurora's nixpkgs, so its Home Manager release has to match that one, not ours.
-    home-manager-j713.url = "github:nix-community/home-manager/release-26.11";
+    # j713 builds on Aurora's nixpkgs (27.05), so its Home Manager release has to match that one, not ours. Home Manager has no release-27.05 branch yet, so this tracks master (release 27.05); switch to the branch once it exists.
+    home-manager-j713.url = "github:nix-community/home-manager";
     home-manager-j713.inputs.nixpkgs.follows = "aurora/nixpkgs";
     tree-sitter-rstml.url = "github:rayliwell/tree-sitter-rstml/flake";
     # The channel only moves once the signed binary cache has its packages, so updates build far less on the Air.
