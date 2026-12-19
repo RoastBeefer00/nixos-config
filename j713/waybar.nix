@@ -24,14 +24,6 @@ in
 {
   programs.waybar = {
     enable = true;
-    # Waybar 0.15 clicks workspaces with a classic dispatch, which Hyprland's Lua mode rejects.
-    package = pkgs.waybar.overrideAttrs (old: {
-      postPatch = (old.postPatch or "") + ''
-        substituteInPlace src/modules/hyprland/workspace.cpp \
-          --replace-fail '"dispatch workspace " + std::to_string(id())' \
-                         '"dispatch hl.dsp.focus({ workspace = " + std::to_string(id()) + " })"'
-      '';
-    });
     settings = [
       {
         layer = "top";
